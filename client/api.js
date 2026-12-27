@@ -7,10 +7,10 @@
         headers: { ...(options.body ? { "Content-Type": "application/json" } : {}), ...options.headers },
       });
     } catch {
-      throw new Error("Не удалось связаться с сервером. Проверьте соединение и попробуйте ещё раз.");
+      throw new Error("Cannot reach the server. Check your connection and try again.");
     }
     if (!response.ok) {
-      let message = `Ошибка сервера (${response.status}).`;
+      let message = `Server error (${response.status}).`;
       try { message = (await response.json()).message || message; } catch {}
       throw new Error(message);
     }
@@ -31,6 +31,7 @@
     createExpense: data => request("/expenses", { method: "POST", body: JSON.stringify(data) }),
     updateExpense: (id, data) => request(`/expenses/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(data) }),
     deleteExpense: id => request(`/expenses/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    deleteCategory: id => request("/categories/" + encodeURIComponent(id), { method: "DELETE" }),
     createCategory: data => request("/categories", { method: "POST", body: JSON.stringify(data) }),
     updateCategory: (id, data) => request(`/categories/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(data) }),
   };

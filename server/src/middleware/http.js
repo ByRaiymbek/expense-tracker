@@ -17,6 +17,7 @@ export function notFound(req, res) {
 
 export function handleError(err, req, res, next) {
   if (res.headersSent) return next(err);
+  if (err.publicMessage && [400, 409].includes(err.status)) return fail(res, err.status, err.publicMessage);
   if (err.code === '23505') return fail(res, 409, 'Record already exists');
   if (err.code === '23503') return fail(res, 400, 'Referenced record does not exist');
   if (['23502', '23514', '22001', '22003', '22007', '22008', '22P02'].includes(err.code)) {

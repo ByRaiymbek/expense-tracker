@@ -1,4 +1,4 @@
-import * as model from '../models/categoryModel.js';
+import { categories as model } from '../models/index.js';
 import { fail } from '../middleware/http.js';
 
 export async function list(req, res) {

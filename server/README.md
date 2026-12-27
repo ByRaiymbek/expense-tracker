@@ -1,45 +1,80 @@
-# Expense Tracker API
+# Expense Tracker
 
-Express 5 API for expenses, categories and USD exchange rates. The browser client uses the API. Create a category before entering your first expense.
+Track spending in USD, organize expenses by category and compare monthly totals.
 
-## Run with PostgreSQL
+**Team** — Yeerasile Dawule, Dias Temur and Raiymbek Maksatov.
 
-1. From server/ using Node.js 24, run npm ci.
-2. Create a PostgreSQL test database. Create server/.env locally and set DATABASE_URL to your own test database connection string. Keep credentials out of Git and screenshots.
-3. Run npm run db:init to apply schema.sql, then npm start. Use npm run dev for watch mode.
-4. Check GET /api/categories. The separate npm test suite checks REST endpoints and error handling using mocked database queries. A Postman collection is available under postman/.
+## Start locally
 
-## Endpoints and request bodies
+Use Node.js 24. From the repository root:
 
-**Categories** — BASE is /api/categories. POST {"name":"Food"} and PUT {"name":"Meals"} at the returned ID. The trimmed name must contain 1–100 characters. A blank name returns 400. Deleting a category clears its reference on associated expenses.
+```sh
+cd server
+npm ci
+npm run dev
+```
 
-**Expenses** — BASE is /api/expenses. GET /api/expenses?page=1&limit=10 returns a page of records. Example POST using the category ID from the first step:
+Open http://localhost:3000. Set PORT to change the port. Use `npm start` without file watching. Run `npm test` for local tests. The [Postman guide](postman/USAGE.md) covers full API checks.
 
-    {"title":"Lunch","amount":12.5,"date":"2026-04-10","categoryId":1}
+The default model keeps expenses and categories in arrays. No database or .env file is required. A fresh process starts with the General category and no expenses. Restarting, including a watch restart, clears all changes.
 
-The trimmed title must contain 1–200 characters. Amount must be a positive JSON number below 10 billion with at most two decimal places. POST defaults to the database date and no category. PUT requires all fields including a valid YYYY-MM-DD date and an existing category ID or null. Responses use category_id and category_name.
+For optional persistent storage only, set STORAGE=postgres and DATABASE_URL in server/.env, then run `npm run db:init` against your own empty development database before starting. Never commit connection details or include them in screenshots.
 
-For PUT send the full body with amount 15.75. POST with amount -1 should return 400. Delete the test expense before the category.
+## Structure
 
-**Exchange rates** — GET /api/external/rate?target=KZT returns a USD conversion rate. EUR and GBP are also supported. An unavailable provider returns 502.
+- `../client/` contains the HTML, styles and browser scripts that call fetch.
+- `src/` contains app.js for Express setup and server.js for the HTTP listener.
+- `src/routes/` maps HTTP methods and paths to middleware and controllers.
+- `src/middleware/` validates input, logs response times and formats errors.
+- `src/controllers/` calls models and sends HTTP responses.
+- `src/models/` contains the array store and optional PostgreSQL adapters.
+- `test/` covers the array store, mocked PostgreSQL queries and upstream failures.
+- `postman/` contains the collection and runner guide.
+- `screenshots/` contains earlier HTTP checks using a PostgreSQL-compatible test store.
 
-**Test scope** — The screenshots use the project schema and SQL with an isolated PGlite database substituted for pool.query in a temporary test process. They verify HTTP handlers and SQL behavior. Neon connectivity and the dashboard were not tested.
+## HTTP API
 
-## HTTP reference
+Send JSON bodies with Content-Type: application/json. Positive integer IDs are required. Errors return a single message field.
 
-Use http://localhost:3000 unless you set PORT. Send JSON with Content-Type: application/json. Substitute the collection path below for BASE and the ID returned by POST for :id.
+| Method | URL | Input | Success | Errors |
+| --- | --- | --- | --- | --- |
+| GET | /api/categories | optional search | 200 array | 400, 500 |
+| GET | /api/categories/:id | positive ID | 200 object | 400, 404, 500 |
+| POST | /api/categories | name | 201 object + Location | 400, 409, 500 |
+| PUT | /api/categories/:id | name | 200 object | 400, 404, 409, 500 |
+| DELETE | /api/categories/:id | positive ID | 204 empty | 400, 404, 500 |
+| GET | /api/expenses | page (default 1), limit (default 10, max 100) | 200 data, total, page, limit | 400, 500 |
+| GET | /api/expenses/:id | positive ID | 200 object | 400, 404, 500 |
+| POST | /api/expenses | title, amount, optional date and categoryId | 201 object + Location | 400, 500 |
+| PUT | /api/expenses/:id | title, amount, date, categoryId | 200 object | 400, 404, 500 |
+| DELETE | /api/expenses/:id | positive ID | 204 empty | 400, 404, 500 |
+| GET | /api/external/rate | target KZT (default), EUR or GBP | 200 base, target, rate | 400, 502, 500 |
 
-| Request | Success | Result |
-|---|---|---|
-| GET BASE | 200 | List records |
-| GET BASE/:id | 200 | One record |
-| POST BASE | 201 | Created record with ID |
-| PUT BASE/:id | 200 | Updated record |
-| DELETE BASE/:id | 204 | No response body |
+Use Content-Type application/json. Name is 1–100 characters. Title is 1–200 characters. Amount is a positive JSON number up to 9999999999.99 with at most two decimal places. Both models return amounts as decimal strings. Use YYYY-MM-DD dates. On create, omitted date defaults to today (UTC for arrays, database date for PostgreSQL). Use categoryId with a valid integer or null. The model returns category_id and category_name. Deleting a category leaves its expenses uncategorized.
 
-Invalid input or malformed IDs return 400. A missing record returns 404. A duplicate category name returns 409. Error responses contain a message field. Unexpected server errors return 500.
+Example expense body
 
-In src/routes, each route selects the validation middleware and controller. Middleware checks the request body before writes. Controllers call the model in src/models and send the HTTP response. To repeat the checks, use a fresh test instance and follow the linked requests in order with the IDs returned by your own server.
+    {"title":"Lunch","amount":12.50,"date":"2026-12-20","categoryId":null}
+
+Errors have a single message field, for example {"message":"Expense not found"}. Invalid IDs, invalid bodies and missing category references return 400. Missing records and unknown routes return 404. Duplicate names return 409. Unexpected errors return 500. An unavailable provider, an invalid provider response or a five-second timeout returns 502.
+
+Rates by [ExchangeRate-API](https://www.exchangerate-api.com/). The base is USD. No user or expense data is sent to the provider.
+
+## Example
+
+On a fresh default server:
+
+```sh
+curl -i http://localhost:3000/api/categories/1
+```
+
+HTTP 200 with the following JSON body:
+
+```json
+{"id":1,"name":"General"}
+```
+
+Try `/api/expenses/abc` for 400 and `/api/expenses/999999` for 404 on a fresh instance. The terminal logs method, path, status and elapsed milliseconds.
 
 ## Write API verification
 

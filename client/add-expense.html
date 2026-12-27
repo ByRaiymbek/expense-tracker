@@ -18,11 +18,11 @@
     <main class="page-main focused-main expense-page-main">
       <section class="expense-intro">
         <h1 id="page-heading">Record an expense</h1>
-        <p id="page-subtitle">Enter the amount, pick a category, and save it to your December 2026 ledger.</p>
+        <p id="page-subtitle">Enter the amount, pick a category, and save it to your ledger.</p>
       </section>
 
       <div id="record-error" class="expense-message expense-message-error" role="alert" hidden>
-        This sample expense could not be found. Return to the transactions list or switch to New.
+        This expense could not be found. Return to the transactions list or switch to New.
       </div>
 
       <div id="success-banner" class="expense-message expense-message-success" role="status" hidden>
@@ -30,7 +30,7 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.2 4.2L19 6.5" /></svg>
           <div>
             <strong id="success-title">Expense details validated</strong>
-            <p id="success-summary">This frontend preview does not store expenses yet.</p>
+            <p id="success-summary"></p>
           </div>
         </div>
         <a href="transactions.html">View list</a>
@@ -94,12 +94,12 @@
 
         <div class="expense-field">
           <label for="date-input">Date</label>
-          <input id="date-input" name="date" type="date" value="2026-12-27" aria-describedby="date-error" required>
+          <input id="date-input" name="date" type="date" aria-describedby="date-error" required>
           <span id="date-error" class="expense-field-error" role="alert" hidden>Select a valid expense date.</span>
         </div>
 
         <div class="expense-form-actions">
-          <button id="test-validation-btn" class="validation-preview" type="button">Preview validation state</button>
+
           <div class="expense-action-buttons">
             <a class="expense-cancel" href="transactions.html">Cancel</a>
             <button id="save-btn" class="expense-save" type="submit">Save Expense</button>

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 
+process.env.STORAGE = 'postgres';
 process.env.DATABASE_URL = 'postgresql://localhost:1/unused';
 const { pool } = await import('../src/db.js');
 const { default: app } = await import('../src/app.js');
