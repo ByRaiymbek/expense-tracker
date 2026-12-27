@@ -66,7 +66,67 @@
     },
   ];
 
+  const categories = [
+    {
+      id: "groceries",
+      name: "Groceries",
+      icon: "cart",
+      accent: "#0037B0",
+      expenseCount: 12,
+      spent: 542.8,
+      budget: 650,
+    },
+    {
+      id: "dining-coffee",
+      name: "Dining & Coffee",
+      icon: "coffee",
+      accent: "#A73A00",
+      expenseCount: 9,
+      spent: 318.4,
+      budget: 300,
+    },
+    {
+      id: "household",
+      name: "Household",
+      icon: "home",
+      accent: "#0037B0",
+      expenseCount: 3,
+      spent: 312,
+      budget: 400,
+    },
+    {
+      id: "utilities",
+      name: "Utilities",
+      icon: "bolt",
+      accent: "#0037B0",
+      expenseCount: 3,
+      spent: 284,
+      budget: 320,
+    },
+    {
+      id: "transit",
+      name: "Transit",
+      icon: "transit",
+      accent: "#0037B0",
+      expenseCount: 5,
+      spent: 196.3,
+      budget: 250,
+    },
+    {
+      id: "health",
+      name: "Health",
+      icon: "health",
+      accent: "#0037B0",
+      expenseCount: 2,
+      spent: 189,
+      budget: 250,
+    },
+  ];
+
   window.expenseTrackerData = Object.freeze({
     expenses: Object.freeze(expenses.map((expense) => Object.freeze(expense))),
+    categories: Object.freeze(
+      categories.map((category) => Object.freeze(category)),
+    ),
   });
 })();
