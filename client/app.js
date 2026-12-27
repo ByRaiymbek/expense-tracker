@@ -51,8 +51,11 @@ if (currentPageId === "add-expense") {
   appHeader.innerHTML = `
     <div class="header-inner">
       <a class="back-link" href="transactions.html">${icons.back}<span>Back</span></a>
-      <span class="focused-title">Add Expense</span>
-      <span aria-hidden="true"></span>
+      <span class="focused-title" id="form-header-title">Add Expense</span>
+      <div class="form-mode-switch" role="group" aria-label="Form mode">
+        <button id="mode-add-btn" type="button" aria-pressed="true">New</button>
+        <button id="mode-edit-btn" type="button" aria-pressed="false">Edit</button>
+      </div>
     </div>
   `;
 } else {
