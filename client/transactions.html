@@ -10,14 +10,90 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
+    <script src="transactions.js" defer></script>
   </head>
   <body data-page="transactions">
     <div id="app-header"></div>
-    <main class="page-main">
-      <div class="page-intro">
-        <h1>Transactions</h1>
-        <p>The transactions screen will be implemented in Stage 3.</p>
+    <main class="page-main transactions-main">
+      <section class="transactions-heading" aria-labelledby="transactions-title">
+        <div>
+          <h1 id="transactions-title">Transactions</h1>
+          <p>Search, filter by category, or edit and remove recorded expenses.</p>
+        </div>
+        <div class="transaction-summary" aria-live="polite">
+          <span>Showing:</span>
+          <strong id="visible-count">8 expenses</strong>
+          <span class="summary-divider" aria-hidden="true">|</span>
+          <strong id="visible-total">$581.15</strong>
+        </div>
+      </section>
+
+      <section class="transactions-filters" aria-label="Search and filters">
+        <div class="filter-controls">
+          <label class="filter-field search-field" for="search-input">
+            <span class="filter-label">Search expenses</span>
+            <span class="search-control">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+              <input id="search-input" type="search" placeholder="Search by merchant or note..." autocomplete="off">
+            </span>
+          </label>
+
+          <label class="filter-field sort-field" for="sort-select">
+            <span class="filter-label">Sort by</span>
+            <select id="sort-select">
+              <option value="date-desc">Newest first</option>
+              <option value="amount-desc">Highest amount</option>
+              <option value="amount-asc">Lowest amount</option>
+            </select>
+          </label>
+
+          <button id="clear-filters-btn" class="reset-filters" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M6 5l1 14h10l1-14M9 5V3h6v2M10 9v6M14 9v6" /><path d="m3 3 18 18" /></svg>
+            Reset filters
+          </button>
+        </div>
+
+        <div class="category-filters" role="group" aria-label="Filter by category">
+          <button class="filter-chip is-active" type="button" data-category="all" aria-pressed="true">All</button>
+          <button class="filter-chip" type="button" data-category="Groceries" aria-pressed="false">Groceries</button>
+          <button class="filter-chip" type="button" data-category="Dining &amp; Coffee" aria-pressed="false">Dining &amp; Coffee</button>
+          <button class="filter-chip" type="button" data-category="Utilities" aria-pressed="false">Utilities</button>
+          <button class="filter-chip" type="button" data-category="Transit" aria-pressed="false">Transit</button>
+          <button class="filter-chip" type="button" data-category="Household" aria-pressed="false">Household</button>
+          <button class="filter-chip" type="button" data-category="Health" aria-pressed="false">Health</button>
+        </div>
+      </section>
+
+      <div id="delete-toast" class="transactions-toast" role="status" hidden>
+        <span id="delete-toast-msg">Expense removed from list.</span>
+        <button id="undo-delete-btn" type="button">Undo</button>
       </div>
+
+      <div id="transactions-table-wrapper" class="transaction-table-scroll">
+        <table class="transaction-list-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Description &amp; Note</th>
+              <th scope="col">Category</th>
+              <th scope="col" class="amount-column">Amount</th>
+              <th scope="col" class="actions-column">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-tbody"></tbody>
+        </table>
+      </div>
+
+      <section id="empty-state" class="transactions-empty" aria-labelledby="empty-state-title" hidden>
+        <div class="empty-state-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+        </div>
+        <div>
+          <h2 id="empty-state-title">No expenses match your filters</h2>
+          <p>Try a different keyword or reset your category filter to see all recorded expenses.</p>
+        </div>
+        <button id="empty-reset-btn" class="reset-filters" type="button">Clear filters</button>
+      </section>
     </main>
     <div id="app-footer"></div>
     <div id="mobile-navigation"></div>
