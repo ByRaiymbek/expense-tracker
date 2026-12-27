@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
-    <script src="expense-data.js" defer></script>
+    <script src="api.js" defer></script>
     <script src="expense-form.js" defer></script>
   </head>
   <body data-page="add-expense">
@@ -50,7 +50,7 @@
           <label for="amount-input">Amount (USD)</label>
           <div class="expense-amount-control">
             <span aria-hidden="true">$</span>
-            <input id="amount-input" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" value="42.50" aria-describedby="amount-error" required>
+            <input id="amount-input" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" aria-describedby="amount-error" required>
           </div>
           <span id="amount-error" class="expense-field-error" role="alert" hidden>Enter an amount greater than $0.00.</span>
         </div>

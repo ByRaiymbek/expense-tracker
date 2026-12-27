@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
-    <script src="expense-data.js" defer></script>
+    <script src="api.js" defer></script>
     <script src="categories.js" defer></script>
   </head>
   <body data-page="categories">
@@ -19,7 +19,7 @@
       <section class="category-page-heading" aria-labelledby="categories-title">
         <div>
           <h1 id="categories-title">Categories</h1>
-          <p>Organize your spending into clear groups and monitor monthly category limits.</p>
+          <p>Organize your spending into clear groups.</p>
         </div>
         <button id="toggle-category-form" class="new-category-button" type="button" aria-controls="category-form" aria-expanded="false">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6l2 2h8v10H4z" /><path d="M12 11v6M9 14h6" /></svg>
@@ -30,18 +30,13 @@
       <form id="category-form" class="category-editor" novalidate hidden>
         <div class="category-editor-heading">
           <h2 id="category-form-title">New category</h2>
-          <p>Create or update a monthly category budget.</p>
+          <p>Create or update a category.</p>
         </div>
         <div class="category-editor-fields">
           <label class="category-editor-field" for="category-name-input">
             <span>Category name</span>
             <input id="category-name-input" type="text" maxlength="40" required placeholder="e.g., Subscriptions" aria-describedby="category-name-error">
             <span id="category-name-error" class="category-form-error" role="alert" hidden>Enter a category name.</span>
-          </label>
-          <label class="category-editor-field" for="category-budget-input">
-            <span>Monthly budget (USD)</span>
-            <input id="category-budget-input" type="number" min="1" step="1" required placeholder="150" aria-describedby="category-budget-error">
-            <span id="category-budget-error" class="category-form-error" role="alert" hidden>Enter a monthly budget greater than $0.</span>
           </label>
           <div class="category-editor-actions">
             <button id="cancel-category-edit" class="category-secondary-button" type="button">Cancel</button>

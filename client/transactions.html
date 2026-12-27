@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
-    <script src="expense-data.js" defer></script>
+    <script src="api.js" defer></script>
     <script src="transactions.js" defer></script>
   </head>
   <body data-page="transactions">
@@ -23,9 +23,9 @@
         </div>
         <div class="transaction-summary" aria-live="polite">
           <span>Showing:</span>
-          <strong id="visible-count">8 expenses</strong>
+          <strong id="visible-count">Loading…</strong>
           <span class="summary-divider" aria-hidden="true">|</span>
-          <strong id="visible-total">$581.15</strong>
+          <strong id="visible-total">—</strong>
         </div>
       </section>
 
