@@ -10,14 +10,102 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
+    <script src="expense-data.js" defer></script>
+    <script src="expense-form.js" defer></script>
   </head>
   <body data-page="add-expense">
     <div id="app-header"></div>
-    <main class="page-main focused-main">
-      <div class="page-intro">
-        <h1>Record an expense</h1>
-        <p>The Add/Edit Expense form will be implemented in Stage 4.</p>
+    <main class="page-main focused-main expense-page-main">
+      <section class="expense-intro">
+        <h1 id="page-heading">Record an expense</h1>
+        <p id="page-subtitle">Enter the amount, pick a category, and save it to your December 2026 ledger.</p>
+      </section>
+
+      <div id="record-error" class="expense-message expense-message-error" role="alert" hidden>
+        This sample expense could not be found. Return to the transactions list or switch to New.
       </div>
+
+      <div id="success-banner" class="expense-message expense-message-success" role="status" hidden>
+        <div class="expense-message-content">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.2 4.2L19 6.5" /></svg>
+          <div>
+            <strong id="success-title">Expense details validated</strong>
+            <p id="success-summary">This frontend preview does not store expenses yet.</p>
+          </div>
+        </div>
+        <a href="transactions.html">View list</a>
+      </div>
+
+      <svg class="expense-icon-sprite" aria-hidden="true" focusable="false">
+        <symbol id="expense-icon-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 9H6" /><circle cx="10" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></symbol>
+        <symbol id="expense-icon-coffee" viewBox="0 0 24 24"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10h2a2 2 0 1 1 0 4h-2M7 4v2M11 4v2M15 4v2" /></symbol>
+        <symbol id="expense-icon-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z" /></symbol>
+        <symbol id="expense-icon-transit" viewBox="0 0 24 24"><path d="M5 17V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v11M5 13h14M8 7h8M7 21l2-4m8 4-2-4" /><circle cx="8" cy="15.5" r=".7" /><circle cx="16" cy="15.5" r=".7" /></symbol>
+        <symbol id="expense-icon-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M5 10v10h14V10M9 20v-6h6v6" /></symbol>
+        <symbol id="expense-icon-health" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" /></symbol>
+      </svg>
+
+      <form id="expense-form" class="expense-form" novalidate>
+        <div class="expense-field">
+          <label for="amount-input">Amount (USD)</label>
+          <div class="expense-amount-control">
+            <span aria-hidden="true">$</span>
+            <input id="amount-input" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" value="42.50" aria-describedby="amount-error" required>
+          </div>
+          <span id="amount-error" class="expense-field-error" role="alert" hidden>Enter an amount greater than $0.00.</span>
+        </div>
+
+        <fieldset id="category-field" class="expense-field category-field">
+          <legend>Category</legend>
+          <div class="expense-category-grid">
+            <label class="expense-category-option">
+              <input type="radio" name="category" value="Groceries" checked required>
+              <span><svg aria-hidden="true"><use href="#expense-icon-cart"></use></svg>Groceries</span>
+            </label>
+            <label class="expense-category-option">
+              <input type="radio" name="category" value="Dining &amp; Coffee" required>
+              <span><svg aria-hidden="true"><use href="#expense-icon-coffee"></use></svg>Dining</span>
+            </label>
+            <label class="expense-category-option">
+              <input type="radio" name="category" value="Utilities" required>
+              <span><svg aria-hidden="true"><use href="#expense-icon-bolt"></use></svg>Utilities</span>
+            </label>
+            <label class="expense-category-option">
+              <input type="radio" name="category" value="Transit" required>
+              <span><svg aria-hidden="true"><use href="#expense-icon-transit"></use></svg>Transit</span>
+            </label>
+            <label class="expense-category-option">
+              <input type="radio" name="category" value="Household" required>
+              <span><svg aria-hidden="true"><use href="#expense-icon-home"></use></svg>Household</span>
+            </label>
+            <label class="expense-category-option">
+              <input type="radio" name="category" value="Health" required>
+              <span><svg aria-hidden="true"><use href="#expense-icon-health"></use></svg>Health</span>
+            </label>
+          </div>
+          <span id="category-error" class="expense-field-error" role="alert" hidden>Select a category.</span>
+        </fieldset>
+
+        <div class="expense-field">
+          <label for="description-input">Description</label>
+          <input id="description-input" name="description" type="text" maxlength="100" placeholder="e.g., Trader Joe's weekly groceries" aria-describedby="description-error" required>
+          <span id="description-error" class="expense-field-error" role="alert" hidden>Add a short description so you can recognize this expense later.</span>
+        </div>
+
+        <div class="expense-field">
+          <label for="date-input">Date</label>
+          <input id="date-input" name="date" type="date" value="2026-12-27" aria-describedby="date-error" required>
+          <span id="date-error" class="expense-field-error" role="alert" hidden>Select a valid expense date.</span>
+        </div>
+
+        <div class="expense-form-actions">
+          <button id="test-validation-btn" class="validation-preview" type="button">Preview validation state</button>
+          <div class="expense-action-buttons">
+            <a class="expense-cancel" href="transactions.html">Cancel</a>
+            <button id="save-btn" class="expense-save" type="submit">Save Expense</button>
+          </div>
+        </div>
+      </form>
     </main>
   </body>
 </html>
