@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS categories (
+  id   SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS expenses (
+  id          SERIAL PRIMARY KEY,
+  title       VARCHAR(200) NOT NULL,
+  amount      NUMERIC(12,2) NOT NULL CHECK (amount > 0),
+  date        DATE NOT NULL DEFAULT CURRENT_DATE,
+  category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL
+);
