@@ -1,4 +1,4 @@
-import * as model from '../models/expenseModel.js';
+import { expenses as model } from '../models/index.js';
 import { fail } from '../middleware/http.js';
 
 export async function list(req, res) {

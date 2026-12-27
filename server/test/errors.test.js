@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 
 // Never connect to a developer's database in this suite.
+process.env.STORAGE = 'postgres';
 process.env.DATABASE_URL = 'postgresql://localhost:1/unused';
 const { pool } = await import('../src/db.js');
 const { default: app } = await import('../src/app.js');

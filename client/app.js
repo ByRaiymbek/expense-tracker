@@ -103,7 +103,7 @@ if (currentPageId === "add-expense") {
     <footer class="site-footer">
       <div class="footer-inner">
         <span>Expenses Tracker · Personal Finance</span>
-        <span class="footer-period">USD · Dec 2026</span>
+        <span class="footer-period">USD</span>
       </div>
     </footer>
   `;
