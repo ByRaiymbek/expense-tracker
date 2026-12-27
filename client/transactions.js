@@ -22,6 +22,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 const searchInput = document.querySelector("#search-input");
 const sortSelect = document.querySelector("#sort-select");
 const filterChips = [...document.querySelectorAll(".filter-chip")];
+const categoryFilterGroup = document.querySelector("#category-filters");
 const tbody = document.querySelector("#transactions-tbody");
 const tableWrapper = document.querySelector("#transactions-table-wrapper");
 const emptyState = document.querySelector("#empty-state");
@@ -37,6 +38,7 @@ if (
   !searchInput ||
   !sortSelect ||
   filterChips.length === 0 ||
+  !categoryFilterGroup ||
   !tbody ||
   !tableWrapper ||
   !emptyState ||
@@ -51,7 +53,26 @@ if (
   throw new Error("The transactions page is missing a required control.");
 }
 
-let activeCategory = "all";
+const requestedCategory = new URLSearchParams(window.location.search).get("category");
+if (
+  requestedCategory &&
+  !filterChips.some((chip) => chip.dataset.category === requestedCategory)
+) {
+  const customChip = document.createElement("button");
+  customChip.className = "filter-chip";
+  customChip.type = "button";
+  customChip.dataset.category = requestedCategory;
+  customChip.setAttribute("aria-pressed", "false");
+  customChip.textContent = requestedCategory;
+  categoryFilterGroup.append(customChip);
+  filterChips.push(customChip);
+}
+
+let activeCategory = filterChips.some(
+  (chip) => chip.dataset.category === requestedCategory,
+)
+  ? requestedCategory
+  : "all";
 const deletedTransactions = [];
 
 function createIcon(name) {
@@ -169,6 +190,12 @@ function setActiveCategory(category) {
     chip.setAttribute("aria-pressed", String(isActive));
   }
   updateList();
+}
+
+for (const chip of filterChips) {
+  const isActive = chip.dataset.category === activeCategory;
+  chip.classList.toggle("is-active", isActive);
+  chip.setAttribute("aria-pressed", String(isActive));
 }
 
 function resetFilters() {
