@@ -123,10 +123,99 @@
     },
   ];
 
+  const monthlyStatistics = [
+    {
+      month: "2026-07",
+      expenseCount: 36,
+      total: 1780.5,
+      categories: {
+        Groceries: 560,
+        "Dining & Coffee": 260,
+        Household: 290,
+        Utilities: 260,
+        Transit: 225,
+        Health: 185.5,
+      },
+    },
+    {
+      month: "2026-08",
+      expenseCount: 37,
+      total: 1920,
+      categories: {
+        Groceries: 580,
+        "Dining & Coffee": 310,
+        Household: 300,
+        Utilities: 290,
+        Transit: 250,
+        Health: 190,
+      },
+    },
+    {
+      month: "2026-09",
+      expenseCount: 36,
+      total: 1848.5,
+      categories: {
+        Groceries: 520.2,
+        "Dining & Coffee": 310,
+        Household: 300,
+        Utilities: 270,
+        Transit: 250,
+        Health: 198.3,
+      },
+    },
+    {
+      month: "2026-10",
+      expenseCount: 38,
+      total: 1948.7,
+      categories: {
+        Groceries: 480.2,
+        "Dining & Coffee": 300,
+        Household: 490,
+        Utilities: 295,
+        Transit: 200,
+        Health: 183.5,
+      },
+    },
+    {
+      month: "2026-11",
+      expenseCount: 41,
+      total: 2140,
+      categories: {
+        Groceries: 610.2,
+        "Dining & Coffee": 352.8,
+        Household: 390,
+        Utilities: 310,
+        Transit: 250,
+        Health: 227,
+      },
+    },
+    {
+      month: "2026-12",
+      expenseCount: 34,
+      total: 1842.5,
+      categories: {
+        Groceries: 542.8,
+        "Dining & Coffee": 318.4,
+        Household: 312,
+        Utilities: 284,
+        Transit: 196.3,
+        Health: 189,
+      },
+    },
+  ];
+
   window.expenseTrackerData = Object.freeze({
     expenses: Object.freeze(expenses.map((expense) => Object.freeze(expense))),
     categories: Object.freeze(
       categories.map((category) => Object.freeze(category)),
+    ),
+    monthlyStatistics: Object.freeze(
+      monthlyStatistics.map((month) =>
+        Object.freeze({
+          ...month,
+          categories: Object.freeze({ ...month.categories }),
+        }),
+      ),
     ),
   });
 })();

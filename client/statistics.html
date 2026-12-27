@@ -10,14 +10,84 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
+    <script src="expense-data.js" defer></script>
+    <script src="statistics.js" defer></script>
   </head>
   <body data-page="statistics">
     <div id="app-header"></div>
-    <main class="page-main">
-      <div class="page-intro">
-        <h1>Spending statistics</h1>
-        <p>The statistics screen will be implemented in Stage 6.</p>
-      </div>
+    <main class="page-main statistics-main">
+      <section class="statistics-heading" aria-labelledby="statistics-title">
+        <div>
+          <h1 id="statistics-title">Spending statistics</h1>
+          <p>Understand your spending trends, category shares, and month-over-month totals.</p>
+        </div>
+        <div id="range-switcher" class="range-switcher" role="group" aria-label="Timeframe">
+          <button class="range-button is-active" type="button" data-range="6m" aria-pressed="true">6 Months</button>
+          <button class="range-button" type="button" data-range="3m" aria-pressed="false">3 Months</button>
+          <button class="range-button" type="button" data-range="1m" aria-pressed="false">This Month</button>
+        </div>
+      </section>
+
+      <section class="statistics-summary-grid" aria-label="Period summary">
+        <article class="statistics-summary-card">
+          <span class="statistics-summary-label">Total spent (<span id="range-label">Jul–Dec 2026</span>)</span>
+          <p id="stat-total" class="statistics-summary-value">$11,480.20</p>
+          <span id="stat-total-caption" class="statistics-summary-caption">Across all 6 categories</span>
+        </article>
+        <article class="statistics-summary-card">
+          <span class="statistics-summary-label">Monthly average</span>
+          <p id="stat-average" class="statistics-summary-value">$1,913.37</p>
+          <span id="stat-average-caption" class="statistics-summary-caption is-positive">December is 3.7% below average</span>
+        </article>
+        <article class="statistics-summary-card">
+          <span class="statistics-summary-label">Highest spending month</span>
+          <p id="stat-peak" class="statistics-summary-value">$2,140.00</p>
+          <span id="stat-peak-label" class="statistics-summary-caption">November 2026</span>
+        </article>
+      </section>
+
+      <section class="statistics-panels" aria-label="Spending charts">
+        <article class="statistics-panel trend-panel">
+          <header class="statistics-panel-heading">
+            <div>
+              <h2>Spending trends</h2>
+              <p id="trend-description">Monthly totals from July to December 2026</p>
+            </div>
+            <span class="statistics-currency-badge">USD</span>
+          </header>
+          <div id="trend-chart" class="statistics-trend-chart" role="img" aria-label="Monthly spending trend">
+            <div id="trend-bars" class="statistics-trend-bars" aria-hidden="true"></div>
+          </div>
+          <div id="trend-labels" class="statistics-trend-labels" aria-hidden="true"></div>
+        </article>
+
+        <article class="statistics-panel category-statistics-panel">
+          <header class="statistics-panel-heading">
+            <div>
+              <h2>Expenses by category</h2>
+              <p id="category-range-label">December 2026 distribution ($1,842.50)</p>
+            </div>
+          </header>
+          <ul id="statistics-category-list" class="statistics-category-list" aria-label="Spending distribution by category"></ul>
+        </article>
+      </section>
+
+      <section class="monthly-summaries" aria-labelledby="monthly-summaries-title">
+        <h2 id="monthly-summaries-title">Monthly summaries</h2>
+        <div class="monthly-summary-table-scroll">
+          <table class="monthly-summary-table">
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Transactions</th>
+                <th scope="col">Top Category</th>
+                <th scope="col" class="monthly-total-column">Total Spent</th>
+              </tr>
+            </thead>
+            <tbody id="monthly-summary-rows"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
     <div id="app-footer"></div>
     <div id="mobile-navigation"></div>
